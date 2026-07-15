@@ -10,6 +10,9 @@ namespace Scout {
 
 	template <typename T>
 	class InstancePtr;
+	
+	template <typename from, typename to>
+	InstancePtr<to> convertInstPtr(const InstancePtr<from>& ptr);
 
 	template <typename T>
 	class InstancePtr {
@@ -40,7 +43,7 @@ namespace Scout {
 		friend class Instance;
 
 		template <typename from, typename to>
-		friend InstancePtr<to> convertInstPtr(const InstancePtr<from>& ptr);
+		friend InstancePtr<to> Scout::convertInstPtr(const InstancePtr<from>& ptr);
 
 	};
 
