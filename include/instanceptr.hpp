@@ -49,6 +49,7 @@ namespace Scout {
 
 	template <typename T, typename... Args>
 	InstancePtr<T> newInstance(Args... args);
+	const Scout::BasicInstPtr nullinstptr(nullptr);
 	
 }
 

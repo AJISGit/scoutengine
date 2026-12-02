@@ -20,6 +20,7 @@ add_library(
 
 
 	include/scout.hpp
+	include/scoutcontext.hpp
 	include/platformtype.hpp
 	include/scoutconfig.hpp
 	include/clear.hpp
@@ -43,6 +44,7 @@ add_library(
 	src/stb_image.cpp
 	
 	src/platformtype.cpp
+	src/scoutcontext.cpp
 	src/clear.cpp
 	src/window.cpp
 	src/gl33context.cpp

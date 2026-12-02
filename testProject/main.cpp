@@ -2,6 +2,7 @@
 #include <GLFW/glfw3.h>
 
 #include <scout.hpp>
+#include <scoutcontext.hpp>
 #include <window.hpp>
 #include <draw.hpp>
 
@@ -19,15 +20,16 @@
 
 int main() {
 
-	Scout::InstancePtr<Scout::LockedInstance> instptr = Scout::newInstance<Scout::LockedInstance>("ParentInst", Scout::BasicInstPtr(nullptr));
-	Scout::BasicInstPtr childptr1 = Scout::newInstance<Scout::Instance>("ChildInst", instptr);
-	Scout::BasicInstPtr childptr2 = Scout::newInstance<Scout::Instance>("ChildInst2", instptr);
+	Scout::Context context;
+	Scout::InstancePtr<Scout::LockedInstance> game = context.GetGame();
+	Scout::BasicInstPtr childptr1 = Scout::newInstance<Scout::Instance>("ChildInst", game);
+	Scout::BasicInstPtr childptr2 = Scout::newInstance<Scout::Instance>("ChildInst2", game);
 
 
-	std::cout << instptr->getName() << '\n';
+	std::cout << game->getName() << '\n';
 
 	std::cout << "---------------\n";
-	for (Scout::BasicInstPtr child : instptr->getChildren()) {
+	for (Scout::BasicInstPtr child : game->getChildren()) {
 		std::cout << child->getName() << '\n';
 	}
 
