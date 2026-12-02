@@ -19,6 +19,7 @@ add_library(
 	include/stb_image.h
 
 
+	include/event.hpp
 	include/scout.hpp
 	include/scoutcontext.hpp
 	include/platformtype.hpp

@@ -2,6 +2,7 @@
 #include <GLFW/glfw3.h>
 
 #include <scout.hpp>
+#include <event.hpp>
 #include <scoutcontext.hpp>
 #include <window.hpp>
 #include <draw.hpp>
@@ -18,6 +19,12 @@
 #include <glm/gtc/type_ptr.hpp>
 
 
+
+void Callback(int arg) {
+	std::cout << arg << '\n';
+}
+
+
 int main() {
 
 	Scout::Context context;
@@ -32,6 +39,10 @@ int main() {
 	for (Scout::BasicInstPtr child : game->getChildren()) {
 		std::cout << child->getName() << '\n';
 	}
+
+	Scout::Event<int> event;
+	event.AddCallback(Callback);
+	event.Fire(9);
 
 	return 0;
 
