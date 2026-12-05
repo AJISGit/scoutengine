@@ -1,6 +1,7 @@
 #include <window.hpp>
 #include <graphicscontext.hpp>
 #include <clear.hpp>
+#include <cassert>
 
 
 Scout::Window::Window(std::string_view title, unsigned int width, unsigned int height) {
@@ -23,6 +24,7 @@ Scout::Window::Window(std::string_view title, unsigned int width, unsigned int h
 	#endif
 	
 	handle = glfwCreateWindow(width, height, this->title.c_str(), nullptr, nullptr);
+	assert(handle != nullptr);
 
 	graphicsContext = new Scout::GraphicsContext(this);
 

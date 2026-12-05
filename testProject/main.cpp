@@ -27,6 +27,9 @@ void Callback(int arg) {
 
 int main() {
 
+	glfwInit();
+	srand(time(nullptr));
+
 	Scout::Context context;
 	Scout::InstancePtr<Scout::LockedInstance> game = context.GetGame();
 	Scout::BasicInstPtr childptr1 = Scout::newInstance<Scout::Instance>("ChildInst", game);
@@ -42,7 +45,52 @@ int main() {
 
 	Scout::Event<int> event;
 	event.AddCallback(Callback);
-	event.Fire(9);
+	event.Fire(std::rand() % 1000);
+
+	Scout::Window window("Test Project", 800, 600);
+
+	Scout::Renderer::VertexBuffer buffer({
+		-0.5f, -0.5f,
+		0.5f, -0.5f,
+		0.0f, 0.5f
+	});
+	Scout::Renderer::VertexAttribute attrib1(0, 2, false, 2 * sizeof(float), 0);
+	std::vector<Scout::Renderer::VertexAttribute*> attribs = { &attrib1 };
+	Scout::Renderer::VertexArray array(&buffer, nullptr, attribs);
+
+	Scout::Renderer::Shader shader(
+			R"(
+				#version 330 core
+				layout (location = 0) in vec2 position;
+
+				void main() {
+					gl_Position = vec4(position, 0.0f, 1.0f);
+				}
+
+			)",
+			R"(
+				#version 330 core
+				
+				out vec4 color;
+
+				void main() {
+					color = vec4(0.0f, 0.0f, 1.0f, 1.0f);
+				}
+			)"
+	);
+
+	shader.setCurrent();
+
+	while (window.isOpen()) {
+		window.pollEvents();
+		window.clear(0.0f, 0.0f, 0.0f);
+
+		Scout::Renderer::drawVertexArray(array);
+
+		window.present();
+	}
+
+	glfwTerminate();
 
 	return 0;
 
