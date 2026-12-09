@@ -2,7 +2,7 @@
 
 
 
-Scout::Texture::Texture(unsigned char* data, unsigned int width, unsigned int height, Scout::TextureWrapMethod wrapS, Scout::TextureWrapMethod wrapT, Scout::TextureMinFilter minFilter, Scout::TextureMagFilter magFilter, Scout::TextureFormat format) {
+Scout::Renderer::Texture::Texture(unsigned char* data, unsigned int width, unsigned int height, Scout::Renderer::TextureWrapMethod wrapS, Scout::Renderer::TextureWrapMethod wrapT, Scout::Renderer::TextureMinFilter minFilter, Scout::Renderer::TextureMagFilter magFilter, Scout::Renderer::TextureFormat format) {
 
 	this->width = width;
 	this->height = height;
@@ -18,13 +18,13 @@ Scout::Texture::Texture(unsigned char* data, unsigned int width, unsigned int he
 
 	switch (wrapS) {
 		
-		case Scout::TextureWrapMethod::Repeat:
+		case Scout::Renderer::TextureWrapMethod::Repeat:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 			break;
-		case Scout::TextureWrapMethod::MirroredRepeat:
+		case Scout::Renderer::TextureWrapMethod::MirroredRepeat:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
 			break;
-		case Scout::TextureWrapMethod::ClampToEdge:
+		case Scout::Renderer::TextureWrapMethod::ClampToEdge:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 			break;
 
@@ -33,13 +33,13 @@ Scout::Texture::Texture(unsigned char* data, unsigned int width, unsigned int he
 
 	switch (wrapT) {
 		
-		case Scout::TextureWrapMethod::Repeat:
+		case Scout::Renderer::TextureWrapMethod::Repeat:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 			break;
-		case Scout::TextureWrapMethod::MirroredRepeat:
+		case Scout::Renderer::TextureWrapMethod::MirroredRepeat:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
 			break;
-		case Scout::TextureWrapMethod::ClampToEdge:
+		case Scout::Renderer::TextureWrapMethod::ClampToEdge:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 			break;
 
@@ -48,22 +48,22 @@ Scout::Texture::Texture(unsigned char* data, unsigned int width, unsigned int he
 
 	switch (minFilter) {
 
-		case Scout::TextureMinFilter::Nearest:
+		case Scout::Renderer::TextureMinFilter::Nearest:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 			break;
-		case Scout::TextureMinFilter::Linear:
+		case Scout::Renderer::TextureMinFilter::Linear:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 			break;
-		case Scout::TextureMinFilter::NearestMipmapNearest:
+		case Scout::Renderer::TextureMinFilter::NearestMipmapNearest:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
 			break;
-		case Scout::TextureMinFilter::NearestMipmapLinear:
+		case Scout::Renderer::TextureMinFilter::NearestMipmapLinear:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_LINEAR);
 			break;
-		case Scout::TextureMinFilter::LinearMipmapLinear:
+		case Scout::Renderer::TextureMinFilter::LinearMipmapLinear:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 			break;
-		case Scout::TextureMinFilter::LinearMipmapNearest:
+		case Scout::Renderer::TextureMinFilter::LinearMipmapNearest:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 			break;
 
@@ -72,10 +72,10 @@ Scout::Texture::Texture(unsigned char* data, unsigned int width, unsigned int he
 
 	switch (magFilter) {
 
-		case Scout::TextureMagFilter::Nearest:
+		case Scout::Renderer::TextureMagFilter::Nearest:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 			break;
-		case Scout::TextureMagFilter::Linear:
+		case Scout::Renderer::TextureMagFilter::Linear:
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 			break;
 
@@ -88,11 +88,11 @@ Scout::Texture::Texture(unsigned char* data, unsigned int width, unsigned int he
 
 	switch (format) {
 
-		case Scout::TextureFormat::RGB:
+		case Scout::Renderer::TextureFormat::RGB:
 			texInternalFormat = GL_RGB;
 			texFormat = GL_RGB;
 			break;
-		case Scout::TextureFormat::RGBA:
+		case Scout::Renderer::TextureFormat::RGBA:
 			texInternalFormat = GL_RGBA;
 			texFormat = GL_RGBA;
 			break;
@@ -106,59 +106,59 @@ Scout::Texture::Texture(unsigned char* data, unsigned int width, unsigned int he
 }
 
 
-Scout::Texture::~Texture() {
+Scout::Renderer::Texture::~Texture() {
 	destroy();
 }
 
 
-void Scout::Texture::destroy() {
+void Scout::Renderer::Texture::destroy() {
 	if (destroyed) return;
 	destroyed = true;
 	glDeleteTextures(1, &id);
 }
 
 
-unsigned int Scout::Texture::getId() {
+unsigned int Scout::Renderer::Texture::getId() {
 	return id;
 }
 
 
-unsigned int Scout::Texture::getWidth() {
+unsigned int Scout::Renderer::Texture::getWidth() {
 	return width;
 }
 
 
-unsigned int Scout::Texture::getHeight() {
+unsigned int Scout::Renderer::Texture::getHeight() {
 	return height;
 }
 
 
-Scout::TextureWrapMethod Scout::Texture::getWrapS() {
+Scout::Renderer::TextureWrapMethod Scout::Renderer::Texture::getWrapS() {
 	return wrapS;
 }
 
 
-Scout::TextureWrapMethod Scout::Texture::getWrapT() {
+Scout::Renderer::TextureWrapMethod Scout::Renderer::Texture::getWrapT() {
 	return wrapT;
 }
 
 
-Scout::TextureMinFilter Scout::Texture::getMinFilter() {
+Scout::Renderer::TextureMinFilter Scout::Renderer::Texture::getMinFilter() {
 	return minFilter;
 }
 
 
-Scout::TextureMagFilter Scout::Texture::getMagFilter() {
+Scout::Renderer::TextureMagFilter Scout::Renderer::Texture::getMagFilter() {
 	return magFilter;
 }
 
 
-Scout::TextureFormat Scout::Texture::getFormat() {
+Scout::Renderer::TextureFormat Scout::Renderer::Texture::getFormat() {
 	return format;
 }
 
 
-void Scout::Texture::enable(int index) {
+void Scout::Renderer::Texture::enable(int index) {
 	glActiveTexture(GL_TEXTURE0 + index);
 	glBindTexture(GL_TEXTURE_2D, getId());
 }

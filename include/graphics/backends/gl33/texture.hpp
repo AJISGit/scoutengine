@@ -2,7 +2,7 @@
 #include <scout.hpp>
 
 
-namespace Scout {
+namespace Scout::Renderer {
 
 	enum class TextureWrapMethod { Repeat, MirroredRepeat, ClampToEdge };
 	enum class TextureMinFilter { Nearest, Linear, NearestMipmapNearest, LinearMipmapNearest, NearestMipmapLinear, LinearMipmapLinear };

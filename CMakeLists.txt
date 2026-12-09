@@ -5,6 +5,7 @@ project(scoutengine VERSION 0.1 LANGUAGES C CXX)
 
 add_subdirectory(deps/glfw deps/glfw/build)
 add_subdirectory(deps/glm deps/glm/build)
+add_subdirectory(deps/nlohmann-json deps/nlohmann-json/build)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED On)
@@ -36,6 +37,8 @@ add_library(
 	include/texture.hpp
 	include/shader.hpp
 	include/draw.hpp
+	include/resource.hpp
+	include/texresourse.hpp
 	include/instance.hpp
 	include/instanceptr.hpp
 	include/lockedinstance.hpp
@@ -57,6 +60,8 @@ add_library(
 	src/texture.cpp
 	src/shader.cpp
 	src/draw.cpp
+	src/resource.cpp
+	src/texresource.cpp
 	src/instance.cpp
 	src/lockedinstance.cpp
 
@@ -64,8 +69,9 @@ add_library(
 
 target_include_directories(scout PUBLIC "include")
 
-target_link_libraries(scout glfw)
-target_link_libraries(scout glm)
+target_link_libraries(scout PUBLIC glfw)
+target_link_libraries(scout PUBLIC glm)
+target_link_libraries(scout PUBLIC nlohmann_json::nlohmann_json)
 
 add_executable(
 
@@ -78,9 +84,9 @@ add_executable(
 
 target_include_directories(scoutengine PUBLIC include)
 
-target_link_libraries(scoutengine scout)
-target_link_libraries(scoutengine glfw)
-target_link_libraries(scoutengine glm)
+target_link_libraries(scoutengine PUBLIC scout)
+target_link_libraries(scoutengine PUBLIC glfw)
+target_link_libraries(scoutengine PUBLIC glm)
 
 add_executable(
 
@@ -93,6 +99,6 @@ add_executable(
 
 target_include_directories(testproject PUBLIC include)
 
-target_link_libraries(testproject scout)
-target_link_libraries(testproject glfw)
-target_link_libraries(testproject glm)
+target_link_libraries(testproject PUBLIC scout)
+target_link_libraries(testproject PUBLIC glfw)
+target_link_libraries(testproject PUBLIC glm)

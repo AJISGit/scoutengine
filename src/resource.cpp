@@ -16,6 +16,11 @@ void Scout::Resource::Destroy() {
 }
 
 
+std::string Scout::Resource::GetName() const {
+	return name;
+}
+
+
 Scout::Resource::~Resource() {
 	Destroy();
 }
